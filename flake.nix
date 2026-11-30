@@ -2,10 +2,10 @@
   description = "A neovim configuration system for NixOS";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
     systems = {
-      url = "github:nix-systems/default/future-26.11";
+      url = "github:nix-systems/default";
       flake = false;
     };
 
