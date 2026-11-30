@@ -22,6 +22,10 @@
       ];
 
       brokenTools = [
+        # TODO: 2026-11-30 hadolint fails to build (haskellPackages.{language-docker,spdx} bounds against GHC 9.12)
+        # https://github.com/NixOS/nixpkgs/issues/594855
+        "hadolint"
+
         # TODO: 2026-07-12: build failure: cpplint_unittest.py:7209: AssertionError
         "cpplint"
 
