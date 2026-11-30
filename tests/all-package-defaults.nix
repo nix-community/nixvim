@@ -13,6 +13,10 @@ let
   };
 
   disabledPackages = [
+    # TODO: 2026-11-30 hadolint fails to build (haskellPackages.{language-docker,spdx} bounds against GHC 9.12)
+    # https://github.com/NixOS/nixpkgs/issues/594855
+    "hadolint"
+
     # TODO: 2026-11-10 semgrep-core fails in fixupPhase (patchelf assertion)
     # https://github.com/NixOS/nixpkgs/issues/579107
     "semgrep"
