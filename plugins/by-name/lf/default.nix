@@ -7,7 +7,7 @@ lib.nixvim.plugins.mkNeovimPlugin {
     Lf file manager integration for Neovim
   '';
 
-  maintainers = [ lib.maintainers.bpeetz ];
+  maintainers = [ lib.maintainers.soispha ];
 
   settingsExample = {
     default_action = "drop";
