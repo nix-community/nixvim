@@ -181,19 +181,6 @@
     name = "Boney Patel";
     source = "nixpkgs";
   };
-  bpeetz = {
-    email = "benedikt.peetz@b-peetz.de";
-    github = "bpeetz";
-    githubId = 140968250;
-    keys = [
-      {
-        fingerprint = "8321 ED3A 8DB9 99A5 1F3B  F80F F268 2914 EA42 DE26";
-      }
-    ];
-    matrix = "@soispha:vhack.eu";
-    name = "Benedikt Peetz";
-    source = "nixpkgs";
-  };
   braindefender = {
     email = "braindefender@gmail.com";
     github = "braindefender";
@@ -472,6 +459,14 @@
     githubId = 1442292;
     name = "sheemap";
     source = "nixvim";
+  };
+  soispha = {
+    email = "soispha@b-peetz.de";
+    github = "soispha";
+    githubId = 132207423;
+    matrix = "@soispha:vhack.eu";
+    name = "Soispha Peetz";
+    source = "nixpkgs";
   };
   sportshead = {
     email = "me@sportshead.dev";
