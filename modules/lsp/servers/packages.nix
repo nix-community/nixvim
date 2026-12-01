@@ -43,6 +43,7 @@
     "custom_elements_ls"
     "cypher_ls"
     "daedalus_ls"
+    "dbt" # nixpkgs packages dbt-core 1.x, which does not include the dbt v2 LSP
     "dcmls"
     "debputy"
     "djls"
@@ -74,6 +75,7 @@
     "groovyls"
     "guile_ls"
     "hare_lsp"
+    "haxe_language_server"
     "hdl_checker"
     "herb_ls"
     "hhvm"
@@ -90,6 +92,7 @@
     "kakehashi"
     "kcl"
     "kdl_lsp"
+    "kmp_lsp"
     "kotlin_lsp"
     "kulala_ls"
     "laravel_ls"
@@ -110,6 +113,7 @@
     "mutt_ls"
     "nelua_lsp"
     "nextflow_ls"
+    "nlpplus_ls"
     "nomad_lsp"
     "ntt"
     "nxls"
@@ -119,6 +123,7 @@
     "pact_ls"
     "pasls"
     "pbls"
+    "perl_lsp"
     "perlls"
     "php_lsp"
     "phptools"
@@ -303,7 +308,9 @@
     astro = "astro-language-server";
     atlas = "atlas";
     atopile = "atopile";
+    autocorrect = "autocorrect";
     autotools_ls = "autotools-language-server";
+    badness = "badness";
     ballerina = "ballerina";
     basedpyright = "basedpyright";
     bashls = "bash-language-server";
@@ -336,6 +343,7 @@
       "lua54Packages"
       "digestif"
     ];
+    djlint = "djlint";
     docker_compose_language_service = "docker-compose-language-service";
     docker_language_server = "docker-language-server";
     dockerls = "dockerfile-language-server";
@@ -400,6 +408,7 @@
     jsonls = "vscode-langservers-extracted";
     jsonnet_ls = "jsonnet-language-server";
     just = "just-lsp";
+    kconfig_lsp = "kconfig-lsp";
     koka = "koka";
     kotlin_language_server = "kotlin-language-server";
     lean3ls = "lean4";
@@ -417,6 +426,7 @@
     microcad_lsp = "microcad";
     millet = "millet";
     mint = "mint";
+    mise = "mise";
     mlir_lsp_server = [
       "llvmPackages"
       "mlir"
