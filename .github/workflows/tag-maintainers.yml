@@ -46,7 +46,7 @@ jobs:
 
       # Install Nix
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
 
       # Identify which plugin files have changed in the PR.
       - name: Get changed plugin files
