@@ -43,8 +43,10 @@
     "custom_elements_ls"
     "cypher_ls"
     "daedalus_ls"
+    "dbt" # dbt language server is build into the dbt binary as `dbt lsp`
     "dcmls"
     "debputy"
+    "djlint" # Needs djlist 1.49 or greater, nixpkgs ships 1.44.2: https://github.com/NixOS/nixpkgs/pull/561768
     "djls"
     "djlsp"
     "ds_pinyin_lsp"
@@ -74,6 +76,7 @@
     "groovyls"
     "guile_ls"
     "hare_lsp"
+    "haxe_language_server"
     "hdl_checker"
     "herb_ls"
     "hhvm"
@@ -90,6 +93,7 @@
     "kakehashi"
     "kcl"
     "kdl_lsp"
+    "kmp_lsp"
     "kotlin_lsp"
     "kulala_ls"
     "laravel_ls"
@@ -110,6 +114,7 @@
     "mutt_ls"
     "nelua_lsp"
     "nextflow_ls"
+    "nlpplus_ls"
     "nomad_lsp"
     "ntt"
     "nxls"
@@ -119,6 +124,7 @@
     "pact_ls"
     "pasls"
     "pbls"
+    "perl_lsp"
     "perlls"
     "php_lsp"
     "phptools"
@@ -303,7 +309,9 @@
     astro = "astro-language-server";
     atlas = "atlas";
     atopile = "atopile";
+    autocorrect = "autocorrect";
     autotools_ls = "autotools-language-server";
+    badness = "badness";
     ballerina = "ballerina";
     basedpyright = "basedpyright";
     bashls = "bash-language-server";
@@ -400,6 +408,7 @@
     jsonls = "vscode-langservers-extracted";
     jsonnet_ls = "jsonnet-language-server";
     just = "just-lsp";
+    kconfig_lsp = "kconfig-lsp";
     koka = "koka";
     kotlin_language_server = "kotlin-language-server";
     lean3ls = "lean4";
@@ -417,6 +426,7 @@
     microcad_lsp = "microcad";
     millet = "millet";
     mint = "mint";
+    mise = "mise";
     mlir_lsp_server = [
       "llvmPackages"
       "mlir"
