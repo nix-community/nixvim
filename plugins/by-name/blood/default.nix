@@ -1,7 +1,12 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
 lib.nixvim.plugins.mkNeovimPlugin {
   name = "blood";
-  url = "https://github.com/anomalyco/blood/tree/dev/editors/nvim";
+  url = "https://github.com/anomalyco/tree-sitter-blood";
   maintainers = [ lib.maintainers.motheki ];
   description = ''
     Filetype detection, line comments and Tree-sitter highlighting for [Blood](https://github.com/anomalyco/blood).
@@ -14,24 +19,27 @@ lib.nixvim.plugins.mkNeovimPlugin {
     information but does not provide LSP inlay hints.
   '';
 
-  package = lib.mkOption {
-    type = lib.types.package;
-    description = "The Blood Tree-sitter parser and queries packaged for Neovim.";
-    defaultText = lib.literalMD "The [upstream Blood grammar](https://github.com/anomalyco/tree-sitter-blood) packaged for Neovim.";
-    default = pkgs.neovimUtils.grammarToPlugin (
-      pkgs.tree-sitter.buildGrammar {
-        language = "blood";
-        version = "0-unstable-2026-12-22";
-        src = pkgs.fetchFromGitHub {
-          owner = "anomalyco";
-          repo = "tree-sitter-blood";
-          rev = "53868306130cb4039580b2d12bf9d57684f93ab8";
-          hash = "sha256-5QUow1++wPsIuoDDuCIO/WQfLENPzgGqlgAFRE8BxIc=";
-        };
-        meta.homepage = "https://github.com/anomalyco/tree-sitter-blood";
-      }
-    );
-  };
+  package = lib.mkOption (
+    {
+      type = lib.types.package;
+      description = "The Blood Tree-sitter parser and queries packaged for Neovim.";
+      defaultText = lib.literalMD "The [upstream Blood grammar](https://github.com/anomalyco/tree-sitter-blood) packaged for Neovim.";
+    }
+    // lib.optionalAttrs (!config.isDocs) {
+      default = pkgs.neovimUtils.grammarToPlugin (
+        pkgs.tree-sitter.buildGrammar {
+          language = "blood";
+          version = "0-unstable-2026-12-22";
+          src = pkgs.fetchFromGitHub {
+            owner = "anomalyco";
+            repo = "tree-sitter-blood";
+            rev = "53868306130cb4039580b2d12bf9d57684f93ab8";
+            hash = "sha256-5QUow1++wPsIuoDDuCIO/WQfLENPzgGqlgAFRE8BxIc=";
+          };
+        }
+      );
+    }
+  );
 
   hasSettings = false;
   hasLuaConfig = false;
