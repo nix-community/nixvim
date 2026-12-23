@@ -16,7 +16,7 @@ writeShellApplication {
     NIX_CONFIG = ''
       experimental-features = nix-command flakes pipe-operators
     '';
-    NIX_PATH = "nixpkgs=${toString path}";
+    NIX_PATH = "nixpkgs=${path}";
   };
 
   text = ''
