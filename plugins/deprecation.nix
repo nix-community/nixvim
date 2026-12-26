@@ -8,6 +8,12 @@ let
     '';
   };
   removed.plugins = {
+    # Added 2026-12-25
+    distant = ''
+      The `distant` CLI and `vimPlugins.distant-nvim` plugin were removed from nixpkgs as unmaintained: https://github.com/NixOS/nixpkgs/pull/605709.
+      Remove `plugins.distant` from your configuration.
+    '';
+
     # Added 2026-10-05
     cmp-tabnine = ''
       TabNine's source and binary downloads are no longer available.
