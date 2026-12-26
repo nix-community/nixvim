@@ -3,6 +3,21 @@ let
   inherit (lib) types;
   inherit (lib.nixvim) defaultNullOpts literalLua mkNullOrOption;
 
+  dropbarEventType = types.either types.str (
+    types.submodule {
+      freeformType = with types; attrsOf anything;
+      options = {
+        event = lib.mkOption {
+          type = with types; either str (listOf str);
+          description = "Autocmd event name or list of event names.";
+        };
+        pattern = mkNullOrOption (with types; either str (listOf str)) ''
+          Autocmd pattern for the event.
+        '';
+      };
+    }
+  );
+
   mkPadding =
     defaultNullOpts.mkNullable
       (types.submodule {
@@ -56,18 +71,21 @@ in
         '';
 
     attach_events =
-      defaultNullOpts.mkListOf types.str
+      defaultNullOpts.mkListOf dropbarEventType
         [
-          "OptionSet"
+          "TermOpen"
+          "BufEnter"
           "BufWinEnter"
           "BufWritePost"
+          "FileType"
+          "LspAttach"
         ]
         ''
           Controls when to evaluate the `enable()` function and attach the plugin to corresponding
           buffer or window.
         '';
 
-    update_debounce = defaultNullOpts.mkUnsignedInt 0 ''
+    update_debounce = defaultNullOpts.mkUnsignedInt 32 ''
       Wait for a short time before updating the winbar, if another update request is received within
       this time, the previous request will be cancelled.
       This improves the performance when the user is holding down a key (e.g. `'j'`) to scroll the
@@ -79,10 +97,9 @@ in
 
     update_events = {
       win =
-        defaultNullOpts.mkListOf types.str
+        defaultNullOpts.mkListOf dropbarEventType
           [
             "CursorMoved"
-            "WinEnter"
             "WinResized"
           ]
           ''
@@ -90,9 +107,12 @@ in
           '';
 
       buf =
-        defaultNullOpts.mkListOf types.str
+        defaultNullOpts.mkListOf dropbarEventType
           [
-            "BufModifiedSet"
+            {
+              event = "OptionSet";
+              pattern = "modified";
+            }
             "FileChangedShellPost"
             "TextChanged"
             "ModeChanged"
@@ -102,7 +122,7 @@ in
           '';
 
       global =
-        defaultNullOpts.mkListOf types.str
+        defaultNullOpts.mkListOf dropbarEventType
           [
             "DirChanged"
             "VimResized"
