@@ -15,7 +15,7 @@ ket = "ket"                   # ./plugins/utils/sandwich.nix
 tro = "tro"                   # ./plugins/utils/spectre.nix
 protols = "protols"           # ./modules/lsp/servers/packages.nix
 compatibilty = "compatibilty" # ./plugins/by-name/visual-multi/default.nix
-Maco = "Maco"                 # ./plugins/by-name/femaco
+Maco = "Maco"                 # ./plugins/deprecation.nix (nvim-FeMaco-lua)
 enew = "enew"                 # ./tests/test-sources/plugins/by-name/tv/default.nix
 
 [type.patch]
