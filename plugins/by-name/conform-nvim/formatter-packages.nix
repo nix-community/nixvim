@@ -38,6 +38,7 @@ in
     gluon_fmt = states.unpackaged;
     grain_format = states.unpackaged;
     imba_fmt = states.unpackaged;
+    jack-format = states.unpackaged;
     janet-format = states.unpackaged;
     liquidsoap-prettier = states.unpackaged;
     llf = states.unpackaged;
@@ -68,6 +69,7 @@ in
     vsg = states.unpackaged;
     ziggy = states.unpackaged;
     ziggy_schema = states.unpackaged;
+    zsort = states.unpackaged;
     # keep-sorted end
 
     # keep-sorted start block=yes newline_separated=no
@@ -162,6 +164,7 @@ in
     v = vlang;
     xmlformatter = xmlformat;
     xmllint = libxml2;
+    xq = xq-xml;
     zigfmt = zig;
     # keep-sorted end
   };
