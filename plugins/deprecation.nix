@@ -20,6 +20,12 @@ let
       Remove `plugins.femaco` from your configuration.
     '';
 
+    # Added 2026-12-25
+    treesitter-refactor = ''
+      The upstream `nvim-treesitter-refactor` repository is archived, and nixpkgs removed `vimPlugins.nvim-treesitter-refactor`: https://github.com/NixOS/nixpkgs/pull/600928.
+      Remove `plugins.treesitter-refactor` from your configuration.
+    '';
+
     # Added 2026-10-05
     cmp-tabnine = ''
       TabNine's source and binary downloads are no longer available.
