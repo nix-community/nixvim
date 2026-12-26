@@ -77,19 +77,24 @@
               end
           '';
           attach_events = [
-            "OptionSet"
+            "TermOpen"
+            "BufEnter"
             "BufWinEnter"
             "BufWritePost"
+            "FileType"
+            "LspAttach"
           ];
-          update_debounce = 0;
+          update_debounce = 32;
           update_events = {
             win = [
               "CursorMoved"
-              "WinEnter"
               "WinResized"
             ];
             buf = [
-              "BufModifiedSet"
+              {
+                event = "OptionSet";
+                pattern = "modified";
+              }
               "FileChangedShellPost"
               "TextChanged"
               "ModeChanged"
