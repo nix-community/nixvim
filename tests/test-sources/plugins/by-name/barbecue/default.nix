@@ -21,7 +21,7 @@
         };
         show_dirname = true;
         show_basename = true;
-        show_modified = true;
+        show_modified = false;
         modified = "function(bufnr) return vim.bo[bufnr].modified end";
         show_navic = true;
         lead_custom_section = ''function() return " " end'';

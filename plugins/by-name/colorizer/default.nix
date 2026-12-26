@@ -119,7 +119,7 @@ lib.nixvim.plugins.mkNeovimPlugin {
               options = colorizerOptions;
             })
           )) (listOf str);
-        pluginDefault = [ ];
+        pluginDefault = [ "*" ];
         description = ''
           Per-filetype options.
         '';

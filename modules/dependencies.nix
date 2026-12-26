@@ -61,6 +61,8 @@ let
   };
 
   enabledPackages = lib.pipe cfg [
+    # Skip removed-option stubs added by mkRemovedOptionModule, whose values throw on evaluation
+    (lib.filterAttrs (name: _: config.__depPackages ? ${name}))
     builtins.attrValues
     (lib.filter (p: p.enable))
     (lib.partition (p: p.packageFallback))
@@ -72,6 +74,13 @@ let
   ];
 in
 {
+  imports = [
+    (lib.mkRemovedOptionModule [ "dependencies" "distant" ] ''
+      The `distant` CLI was removed from nixpkgs as unmaintained: https://github.com/NixOS/nixpkgs/pull/605709.
+      Remove `dependencies.distant` from your configuration.
+    '')
+  ];
+
   options = {
     __depPackages = lib.mkOption {
       type = types.attrsOf (
@@ -133,7 +142,6 @@ in
       curl.default = "curl";
       cspell.default = "cspell";
       direnv.default = "direnv";
-      distant.default = "distant";
       efm-langserver.default = "efm-langserver";
       fd.default = "fd";
       fish.default = "fish";

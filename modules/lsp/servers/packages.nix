@@ -185,6 +185,7 @@
     "terragrunt_ls"
     "theme_check"
     "tsp_server"
+    "tsrs"
     "turbo_ls"
     "turtle_ls"
     "tvm_ffi_navigator"
@@ -326,6 +327,7 @@
     clojure_lsp = "clojure-lsp";
     cmake = "cmake-language-server";
     codebook = "codebook";
+    cook = "cook-cli";
     copilot = "copilot-language-server";
     crystalline = "crystalline";
     csharp_ls = "csharp-ls";
@@ -503,6 +505,7 @@
       "akkuPackages"
       "scheme-langserver"
     ];
+    scilab_ls = "scilab-bin";
     serve_d = "serve-d";
     shopify_theme_ls = "shopify-cli";
     slint_lsp = "slint-lsp";

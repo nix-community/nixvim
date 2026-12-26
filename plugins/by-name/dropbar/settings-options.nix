@@ -3,6 +3,21 @@ let
   inherit (lib) types;
   inherit (lib.nixvim) defaultNullOpts literalLua mkNullOrOption;
 
+  dropbarEventType = types.either types.str (
+    types.submodule {
+      freeformType = with types; attrsOf anything;
+      options = {
+        event = lib.mkOption {
+          type = with types; either str (listOf str);
+          description = "Autocmd event name or list of event names.";
+        };
+        pattern = mkNullOrOption (with types; either str (listOf str)) ''
+          Autocmd pattern for the event.
+        '';
+      };
+    }
+  );
+
   mkPadding =
     defaultNullOpts.mkNullable
       (types.submodule {
@@ -56,7 +71,7 @@ in
         '';
 
     attach_events =
-      defaultNullOpts.mkListOf types.str
+      defaultNullOpts.mkListOf dropbarEventType
         [
           "OptionSet"
           "BufWinEnter"
@@ -79,7 +94,7 @@ in
 
     update_events = {
       win =
-        defaultNullOpts.mkListOf types.str
+        defaultNullOpts.mkListOf dropbarEventType
           [
             "CursorMoved"
             "WinEnter"
@@ -90,9 +105,12 @@ in
           '';
 
       buf =
-        defaultNullOpts.mkListOf types.str
+        defaultNullOpts.mkListOf dropbarEventType
           [
-            "BufModifiedSet"
+            {
+              event = "OptionSet";
+              pattern = "modified";
+            }
             "FileChangedShellPost"
             "TextChanged"
             "ModeChanged"
@@ -102,7 +120,7 @@ in
           '';
 
       global =
-        defaultNullOpts.mkListOf types.str
+        defaultNullOpts.mkListOf dropbarEventType
           [
             "DirChanged"
             "VimResized"

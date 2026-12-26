@@ -89,7 +89,10 @@
               "WinResized"
             ];
             buf = [
-              "BufModifiedSet"
+              {
+                event = "OptionSet";
+                pattern = "modified";
+              }
               "FileChangedShellPost"
               "TextChanged"
               "ModeChanged"

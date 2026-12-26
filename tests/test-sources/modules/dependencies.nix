@@ -3,6 +3,9 @@ let
   inherit (pkgs.stdenv) hostPlatform;
 
   disabledDeps = [
+    # TODO: 2026-12-25 television fails cargoInstallHook (missing assets/tv.1)
+    "television"
+
     # TODO: 2026-11-10 transitive dependency posthog is marked broken
     # https://github.com/NixOS/nixpkgs/issues/581042
     "vectorcode"
@@ -44,7 +47,10 @@ in
       };
     in
     {
-      dependencies = lib.mapAttrs enableDep options.dependencies;
+      dependencies = lib.pipe options.dependencies [
+        (lib.filterAttrs (_: depOption: depOption ? package))
+        (lib.mapAttrs enableDep)
+      ];
     };
 
   all-examples =
@@ -58,7 +64,7 @@ in
       dependencies = lib.pipe options.dependencies [
         # We use a literalExpression example, with an additional `path` attr.
         # This means we don't have to convert human readable paths back to list-paths for this test.
-        (lib.filterAttrs (_: depOption: depOption.package ? example.path))
+        (lib.filterAttrs (_: depOption: depOption ? package && depOption.package ? example.path))
         (lib.mapAttrs (
           depName: depOption:
           let

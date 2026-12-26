@@ -8,6 +8,24 @@ let
     '';
   };
   removed.plugins = {
+    # Added 2026-12-25
+    distant = ''
+      The `distant` CLI and `vimPlugins.distant-nvim` plugin were removed from nixpkgs as unmaintained: https://github.com/NixOS/nixpkgs/pull/605709.
+      Remove `plugins.distant` from your configuration.
+    '';
+
+    # Added 2026-12-25
+    femaco = ''
+      `vimPlugins.nvim-FeMaco-lua` was removed from nixpkgs because it was not updated for the `nvim-treesitter` rewrite.
+      Remove `plugins.femaco` from your configuration.
+    '';
+
+    # Added 2026-12-25
+    treesitter-refactor = ''
+      The upstream `nvim-treesitter-refactor` repository is archived, and nixpkgs removed `vimPlugins.nvim-treesitter-refactor`: https://github.com/NixOS/nixpkgs/pull/600928.
+      Remove `plugins.treesitter-refactor` from your configuration.
+    '';
+
     # Added 2026-10-05
     cmp-tabnine = ''
       TabNine's source and binary downloads are no longer available.

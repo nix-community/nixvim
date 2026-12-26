@@ -56,6 +56,9 @@ lib.nixvim.plugins.mkNeovimPlugin {
 
     show_modified = defaultNullOpts.mkBool false ''
       Whether to replace file icon with the modified symbol when buffer is modified.
+
+      Enabling this fails on Neovim 0.13+ because upstream `barbecue.nvim` is archived and registers
+      the removed `BufModifiedSet` autocmd event.
     '';
 
     modified =

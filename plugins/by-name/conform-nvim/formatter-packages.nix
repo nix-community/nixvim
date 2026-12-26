@@ -38,6 +38,7 @@ in
     gluon_fmt = states.unpackaged;
     grain_format = states.unpackaged;
     imba_fmt = states.unpackaged;
+    jack-format = states.unpackaged;
     janet-format = states.unpackaged;
     liquidsoap-prettier = states.unpackaged;
     llf = states.unpackaged;
@@ -68,6 +69,7 @@ in
     vsg = states.unpackaged;
     ziggy = states.unpackaged;
     ziggy_schema = states.unpackaged;
+    zsort = states.unpackaged;
     # keep-sorted end
 
     # keep-sorted start block=yes newline_separated=no
@@ -78,7 +80,8 @@ in
     cabal_fmt = haskellPackages.cabal-fmt;
     clang-format = clang-tools;
     clang_format = clang-tools;
-    cmake_format = cmake-format;
+    # FIXME: 2026-12-25 cmake-format fails pythonMetadataCheckPhase (NixOS/nixpkgs#607189)
+    cmake_format = states.broken cmake-format;
     css_beautify = js-beautify;
     cue_fmt = cue;
     dart_format = dart;
@@ -97,6 +100,8 @@ in
     hcl = hclfmt;
     # FIXME: 2025-10-08 build failure (haskellPackages.hindent)
     hindent = states.broken haskellPackages.hindent;
+    # FIXME: 2026-12-25 hledger-fmt fails cargoInstallHook (missing assets/example.1)
+    hledger-fmt = states.broken hledger-fmt;
     html_beautify = js-beautify;
     hurlfmt = hurl;
     inherit (ocamlPackages) ocp-indent;
@@ -116,7 +121,6 @@ in
     inherit (texlive.pkgs) latexindent;
     inherit
       findent
-      hledger-fmt
       markdown-toc
       ;
     js_beautify = js-beautify;
@@ -162,6 +166,7 @@ in
     v = vlang;
     xmlformatter = xmlformat;
     xmllint = libxml2;
+    xq = xq-xml;
     zigfmt = zig;
     # keep-sorted end
   };

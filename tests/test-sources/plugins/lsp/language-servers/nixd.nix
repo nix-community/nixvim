@@ -5,6 +5,10 @@
 
       servers.nixd = {
         enable = true;
+        # TODO: 2026-12-25 nixd fails to build against LLVM 23
+        # https://github.com/NixOS/nixpkgs/issues/607435
+        # Fixed in https://github.com/NixOS/nixpkgs/pull/606829
+        package = null;
 
         settings = {
           nixpkgs.expr = ''
