@@ -1,13 +1,19 @@
 {
   empty = {
+    # TODO: 2026-12-25 cord fails to compile under #![deny(warnings)] + unreachable_code
+    # Fixed in https://github.com/NixOS/nixpkgs/pull/607293
+    test.buildNixvim = false;
     # don't run tests as they try to access the network.
     test.runNvim = false;
     plugins.cord.enable = true;
   };
 
   defaults = {
+    # TODO: 2026-12-25 cord fails to compile under #![deny(warnings)] + unreachable_code
+    # Fixed in https://github.com/NixOS/nixpkgs/pull/607293
+    test.buildNixvim = false;
     # don't run tests as they try to access the network.
-    test.runNvim = true;
+    test.runNvim = false;
     plugins.cord = {
       enable = true;
 
@@ -98,6 +104,9 @@
   };
 
   example = {
+    # TODO: 2026-12-25 cord fails to compile under #![deny(warnings)] + unreachable_code
+    # Fixed in https://github.com/NixOS/nixpkgs/pull/607293
+    test.buildNixvim = false;
     # don't run tests as they try to access the network.
     test.runNvim = false;
     plugins.cord = {

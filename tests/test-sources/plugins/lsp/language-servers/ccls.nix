@@ -5,6 +5,8 @@
 
       servers.ccls = {
         enable = true;
+        # TODO: 2026-12-25 ccls fails to build against Clang 23 (CompilerInstance::createFileManager)
+        package = null;
 
         initOptions = {
           cache = {

@@ -80,7 +80,8 @@ in
     cabal_fmt = haskellPackages.cabal-fmt;
     clang-format = clang-tools;
     clang_format = clang-tools;
-    cmake_format = cmake-format;
+    # FIXME: 2026-12-25 cmake-format fails pythonMetadataCheckPhase (NixOS/nixpkgs#607189)
+    cmake_format = states.broken cmake-format;
     css_beautify = js-beautify;
     cue_fmt = cue;
     dart_format = dart;
@@ -99,6 +100,8 @@ in
     hcl = hclfmt;
     # FIXME: 2025-10-08 build failure (haskellPackages.hindent)
     hindent = states.broken haskellPackages.hindent;
+    # FIXME: 2026-12-25 hledger-fmt fails cargoInstallHook (missing assets/example.1)
+    hledger-fmt = states.broken hledger-fmt;
     html_beautify = js-beautify;
     hurlfmt = hurl;
     inherit (ocamlPackages) ocp-indent;
@@ -118,7 +121,6 @@ in
     inherit (texlive.pkgs) latexindent;
     inherit
       findent
-      hledger-fmt
       markdown-toc
       ;
     js_beautify = js-beautify;

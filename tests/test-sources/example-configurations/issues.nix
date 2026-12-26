@@ -36,7 +36,12 @@
             installCargo = true;
             installRustc = true;
           };
-          nixd.enable = true;
+          # TODO: 2026-12-25 nixd fails to build against LLVM 23 (NixOS/nixpkgs#607435)
+          # Fixed in https://github.com/NixOS/nixpkgs/pull/606829
+          nixd = {
+            enable = true;
+            package = null;
+          };
         };
       };
     };
@@ -83,7 +88,12 @@
       lsp = {
         enable = true;
         servers = {
-          nixd.enable = true;
+          # TODO: 2026-12-25 nixd fails to build against LLVM 23 (NixOS/nixpkgs#607435)
+          # Fixed in https://github.com/NixOS/nixpkgs/pull/606829
+          nixd = {
+            enable = true;
+            package = null;
+          };
           rust_analyzer = {
             enable = true;
             installCargo = true;

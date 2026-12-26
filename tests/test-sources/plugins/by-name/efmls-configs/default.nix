@@ -22,6 +22,17 @@
       ];
 
       brokenTools = [
+        # TODO: 2026-12-25 clazy fails to build against Clang 23
+        "clazy"
+
+        # TODO: 2026-12-25 cmake-format fails pythonMetadataCheckPhase
+        # https://github.com/NixOS/nixpkgs/issues/607189
+        "cmake_lint"
+
+        # TODO: 2026-12-25 gitlint fails pythonMetadataCheckPhase
+        # https://github.com/NixOS/nixpkgs/pull/601346
+        "gitlint"
+
         # TODO: 2026-11-30 hadolint fails to build (haskellPackages.{language-docker,spdx} bounds against GHC 9.12)
         # https://github.com/NixOS/nixpkgs/issues/594855
         "hadolint"

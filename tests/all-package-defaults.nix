@@ -13,6 +13,40 @@ let
   };
 
   disabledPackages = [
+    # TODO: 2026-12-25 transitive python3Packages.oelint-parser fails pythonRuntimeDepsCheck (deprecated~=1.2 vs 3.0.1)
+    "bitbake-language-server"
+
+    # TODO: 2026-12-25 ccls fails to build against Clang 23 (CompilerInstance::createFileManager)
+    "ccls"
+
+    # TODO: 2026-12-25 clazy fails to build against Clang 23
+    "clazy"
+
+    # TODO: 2026-12-25 cmake-format fails pythonMetadataCheckPhase (breaks cmake-language-server nativeCheckInputs)
+    # https://github.com/NixOS/nixpkgs/issues/607189
+    "cmake-format"
+    "cmake-language-server"
+
+    # TODO: 2026-12-25 cord fails to compile under #![deny(warnings)] + unreachable_code
+    # Fixed in https://github.com/NixOS/nixpkgs/pull/607293
+    "cord.nvim"
+
+    # TODO: 2026-12-25 gitlint fails pythonMetadataCheckPhase
+    # https://github.com/NixOS/nixpkgs/pull/601346
+    "gitlint"
+
+    # TODO: 2026-12-25 lsp-ai fails to compile (sqlx-postgres rustc E0277)
+    "lsp-ai"
+
+    # TODO: 2026-12-25 nixd fails to build against LLVM 23
+    # https://github.com/NixOS/nixpkgs/issues/607435
+    # Fixed in https://github.com/NixOS/nixpkgs/pull/606829
+    "nixd"
+
+    # TODO: 2026-12-25 television fails cargoInstallHook (missing assets/tv.1); tv.nvim pulls it in via runtimeDeps
+    "television"
+    "tv.nvim"
+
     # TODO: 2026-11-30 hadolint fails to build (haskellPackages.{language-docker,spdx} bounds against GHC 9.12)
     # https://github.com/NixOS/nixpkgs/issues/594855
     "hadolint"
