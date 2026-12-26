@@ -154,6 +154,7 @@
     "ruff_lsp" # deprecated and removed from nixpkgs
     "rust_glancer"
     "salt_ls"
+    "scilab_ls" # scilab-bin only wraps scilab-cli on Linux, not Darwin
     "scry" # deprecated and removed from nixpkgs
     "selene3p_ls"
     "shuck"
@@ -185,6 +186,7 @@
     "terragrunt_ls"
     "theme_check"
     "tsp_server"
+    "tsrs"
     "turbo_ls"
     "turtle_ls"
     "tvm_ffi_navigator"
@@ -326,6 +328,7 @@
     clojure_lsp = "clojure-lsp";
     cmake = "cmake-language-server";
     codebook = "codebook";
+    cook = "cook-cli";
     copilot = "copilot-language-server";
     crystalline = "crystalline";
     csharp_ls = "csharp-ls";
