@@ -8,7 +8,8 @@ lib.nixvim.plugins.mkNeovimPlugin {
       name = "Ankur Kumar";
       github = "AnkurAlpha";
       githubId = 132189303;
-    })
+    }
+    )
   ];
 
   package = lib.mkOption {
