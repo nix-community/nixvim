@@ -392,12 +392,12 @@ in
             ''
             # We need to set HOME because neovim will try to create some files
             #
-            # Because neovim does not return an exitcode when quitting we need to check if there are
-            # errors on stderr
+            # Because neovim does not reliably return a nonzero exit status on startup errors, we need
+            # to check for any output on stdout or stderr (Neovim 0.13+ sends headless print() to stdout).
             + lib.optionalString cfg.runNvim ''
               mkdir -p .cache/nvim
 
-              output=$(HOME=$(realpath .) nvim -mn --headless "+q" 2>&1 >/dev/null)
+              output=$(HOME=$(realpath .) nvim -mn --headless "+q" 2>&1)
               if [[ -n $output ]]; then
                 echo "ERROR: $output"
                 exit 1
