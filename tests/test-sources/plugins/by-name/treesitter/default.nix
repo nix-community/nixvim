@@ -233,45 +233,6 @@
     };
   };
 
-  legacy-master = {
-    plugins.treesitter = {
-      enable = true;
-      package = pkgs.vimPlugins.nvim-treesitter-legacy;
-
-      settings = {
-        auto_install = false;
-        ensure_installed.__empty = { };
-        ignore_install.__empty = { };
-        parser_install_dir.__raw = "vim.fs.joinpath(vim.fn.stdpath('data'), 'treesitter')";
-        sync_install = false;
-
-        highlight = {
-          enable = true;
-          additional_vim_regex_highlighting = false;
-          disable = ''
-            function(lang, bufnr)
-              return api.nvim_buf_line_count(bufnr) > 50000
-            end
-          '';
-        };
-
-        incremental_selection = {
-          enable = true;
-          keymaps = {
-            init_selection = "gnn";
-            node_incremental = "grn";
-            scope_incremental = "grc";
-            node_decremental = "grm";
-          };
-        };
-
-        indent = {
-          enable = true;
-        };
-      };
-    };
-  };
-
   legacy-highlight-disable-warning = {
     test.runNvim = false;
     test.buildNixvim = false;
