@@ -8,7 +8,7 @@
       enable = true;
 
       settings = {
-        filetypes.__empty = { };
+        filetypes = [ "*" ];
         user_default_options = {
           RGB = true;
           RRGGBB = true;
