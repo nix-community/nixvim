@@ -14,6 +14,12 @@ let
       Remove `plugins.distant` from your configuration.
     '';
 
+    # Added 2026-12-25
+    femaco = ''
+      `vimPlugins.nvim-FeMaco-lua` was removed from nixpkgs because it was not updated for the `nvim-treesitter` rewrite.
+      Remove `plugins.femaco` from your configuration.
+    '';
+
     # Added 2026-10-05
     cmp-tabnine = ''
       TabNine's source and binary downloads are no longer available.
