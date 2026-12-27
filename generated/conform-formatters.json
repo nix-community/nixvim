@@ -104,6 +104,7 @@
   "injected",
   "inko",
   "isort",
+  "jack-format",
   "janet-format",
   "joker",
   "jq",
@@ -255,6 +256,7 @@
   "xmlformatter",
   "xmllint",
   "xmlstarlet",
+  "xq",
   "yamlfix",
   "yamlfmt",
   "yapf",
@@ -263,5 +265,6 @@
   "zigfmt",
   "ziggy",
   "ziggy_schema",
-  "zprint"
+  "zprint",
+  "zsort"
 ]
