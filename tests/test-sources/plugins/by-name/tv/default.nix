@@ -1,12 +1,23 @@
-{ lib }:
+{ lib, pkgs }:
+let
+  # TODO: 2026-12-25 television fails cargoInstallHook (missing assets/tv.1).
+  # Override runtimeDeps so these tests load the Lua plugin without building television.
+  package = pkgs.vimPlugins.tv-nvim.overrideAttrs { runtimeDeps = [ ]; };
+in
 {
   empty = {
-    plugins.tv.enable = true;
+    dependencies.television.enable = false;
+    plugins.tv = {
+      enable = true;
+      inherit package;
+    };
   };
 
   defaults = {
+    dependencies.television.enable = false;
     plugins.tv = {
       enable = true;
+      inherit package;
       settings = {
         window = {
           width = 0.8;
@@ -108,8 +119,10 @@
   };
 
   example = {
+    dependencies.television.enable = false;
     plugins.tv = {
       enable = true;
+      inherit package;
 
       settings = {
         global_keybindings.channels = "<leader>tv";
