@@ -3,6 +3,9 @@ let
   inherit (pkgs.stdenv) hostPlatform;
 
   disabledDeps = [
+    # TODO: 2026-12-25 television fails cargoInstallHook (missing assets/tv.1)
+    "television"
+
     # TODO: 2026-11-10 transitive dependency posthog is marked broken
     # https://github.com/NixOS/nixpkgs/issues/581042
     "vectorcode"

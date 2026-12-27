@@ -37,6 +37,16 @@ let
     let
 
       disabled = [
+        # TODO: 2026-12-25 transitive python3Packages.oelint-parser fails pythonRuntimeDepsCheck (deprecated~=1.2 vs 3.0.1)
+        "bitbake_language_server"
+
+        # TODO: 2026-12-25 cmake-format fails pythonMetadataCheckPhase (breaks cmake-language-server nativeCheckInputs)
+        # https://github.com/NixOS/nixpkgs/issues/607189
+        "cmake"
+
+        # TODO: 2026-12-25 lsp-ai fails to compile (sqlx-postgres rustc E0277)
+        "lsp_ai"
+
         # TODO: 2026-11-10 transitive dependency posthog is marked broken
         # https://github.com/NixOS/nixpkgs/issues/581042
         "vectorcode_server"
