@@ -400,7 +400,8 @@ lib.nixvim.plugins.mkNeovimPlugin {
                 end
 
                 local function has_query(query_name)
-                  return vim.treesitter.query.get(lang, query_name) ~= nil
+                  return #vim.treesitter.query.get_files(lang, query_name) > 0
+                    or vim.treesitter.query.get(lang, query_name) ~= nil
                 end
 
                 local function add_undo_ftplugin(command)
