@@ -40,6 +40,35 @@
     };
   };
 
+  injections-interpolation = {
+    plugins.treesitter = {
+      enable = true;
+      nixvimInjections = true;
+    };
+
+    extraConfigLuaPost = ''
+      local buf = vim.api.nvim_create_buf(false, true)
+      vim.api.nvim_buf_set_lines(buf, 0, -1, false, {
+        "{",
+        [[  extraConfigLua = "print(\"''${a}\", ''${b})";]],
+        [[  foo.__raw = "function() end";]],
+        "}",
+      })
+
+      local parser = vim.treesitter.get_parser(buf, "nix")
+      parser:parse(true)
+
+      -- Each string is one region.
+      -- The first string has three fragments, so its region has three ranges.
+      local ranges = {}
+      for _, region in pairs(parser:children().lua:included_regions()) do
+        table.insert(ranges, #region)
+      end
+      table.sort(ranges)
+      assert(vim.deep_equal(ranges, { 1, 3 }), "unexpected lua injections: " .. vim.inspect(ranges))
+    '';
+  };
+
   disable-highlighting =
     { config, lib, ... }:
     {
