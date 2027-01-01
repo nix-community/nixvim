@@ -165,7 +165,7 @@ in
       imagemagick.default = "imagemagick";
       jujutsu.default = "jujutsu";
       jupytext.default = [
-        "python313Packages"
+        "python3Packages"
         "jupytext"
       ];
       just.default = "just";
