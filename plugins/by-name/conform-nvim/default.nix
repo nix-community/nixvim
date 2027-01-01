@@ -37,7 +37,7 @@ lib.nixvim.plugins.mkNeovimPlugin {
         example = lib.literalExpression ''
           {
             "treefmt" = null;
-            "pyproject-fmt" = pkgs.python312Packages.pyproject-parser;
+            "pyproject-fmt" = pkgs.python3Packages.pyproject-parser;
           };
         '';
         description = ''
