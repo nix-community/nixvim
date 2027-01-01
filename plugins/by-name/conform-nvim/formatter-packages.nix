@@ -88,7 +88,7 @@ in
     deno_fmt = deno;
     dioxus = dioxus-cli;
     # FIXME: 2026-01-23 docstrfmt test failure in nixpkgs
-    docstrfmt = states.broken python313Packages.docstrfmt;
+    docstrfmt = states.broken python3Packages.docstrfmt;
     elm_format = elmPackages.elm-format;
     erb_format = rubyPackages.erb-formatter;
     fish_indent = fishMinimal;
@@ -106,7 +106,7 @@ in
     hurlfmt = hurl;
     inherit (ocamlPackages) ocp-indent;
     inherit (php84Packages) phpinsights;
-    inherit (python313Packages)
+    inherit (python3Packages)
       autopep8
       docformatter
       python-ly
@@ -143,7 +143,7 @@ in
     php_cs_fixer = php83Packages.php-cs-fixer;
     phpcbf = php84Packages.php-codesniffer;
     prolog = swi-prolog;
-    pyproject-fmt = python313Packages.pyproject-parser;
+    pyproject-fmt = python3Packages.pyproject-parser;
     qmlformat = qt6Packages.qtdeclarative;
     # TODO: added 2026-02-08 marked unsupported on darwin
     racketfmt = states.linuxOnly racket;
