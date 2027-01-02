@@ -1,16 +1,24 @@
 { lib }:
+let
+  # https://github.com/nix-community/nixvim/issues/1698
+  autojumpDisabled = safeLabels: {
+    plugins.leap = {
+      enable = true;
+      settings.safe_labels = safeLabels;
+    };
+
+    extraConfigLuaPost = ''
+      assert(#require("leap.opts").safe_labels == 0, "Leap still has safe labels")
+    '';
+  };
+in
 {
   empty = {
     plugins.leap.enable = true;
   };
 
-  # https://github.com/nix-community/nixvim/issues/1698
-  autojump-disabled = {
-    plugins.leap = {
-      enable = true;
-      settings.safe_labels.__empty = null;
-    };
-  };
+  autojump-disabled = autojumpDisabled [ ];
+  autojump-disabled-explicit = autojumpDisabled { __empty = null; };
 
   example = {
     plugins.leap = {
@@ -26,15 +34,14 @@
         };
         safe_labels = lib.stringToCharacters "sfnut/SFNLHMUGT?Z";
         labels = lib.stringToCharacters "sfnjklhodwembuyvrgtcx/zSFNJKLHODWEMBUYVRGTCX?Z";
-        special_keys = {
-          next_target = "<enter>";
-          prev_target = "<tab>";
-          next_group = "<space>";
-          prev_group = "<tab>";
-          multi_accept = "<enter>";
-          multi_revert = "<backspace>";
-        };
+        keys.prev_target = "<tab>";
       };
     };
+
+    extraConfigLuaPost = ''
+      local keys = require("leap.opts").keys
+      assert(keys.prev_target == "<tab>", "Leap ignored the custom binding")
+      assert(keys.next_target, "Leap lost the default binding")
+    '';
   };
 }
